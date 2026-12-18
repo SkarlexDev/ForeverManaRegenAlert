@@ -58,24 +58,57 @@ local function ToggleRow(parent, yOffset, labelText, descriptionText, getFn, set
 end
 
 local function SliderRow(parent, yOffset, labelText, getFn, setFn)
-    local row, refresh = SKLib.UI:SliderRowBuilder({
+    local row = SKLib.UI:FrameBuilder({
         parent = parent,
         width = ROW_WIDTH,
         height = ROW_HEIGHT,
-        point = { "TOPLEFT", parent, "TOPLEFT", PANEL_PADDING, yOffset },
-        min = 16,
-        max = 360,
-        step = 2,
-        label = labelText,
-        getValue = getFn,
-        formatter = function(value) return string.format("%d px", value) end,
-        onValueChanged = function(value)
-            setFn(value)
-            FMR:ApplyBarLayout()
-            FMR:UpdateBarVisuals()
-        end,
+        points = { { "TOPLEFT", parent, "TOPLEFT", PANEL_PADDING, yOffset } },
+        background = COLORS.panelRaised,
+        border = COLORS.border,
     })
-    return row, refresh
+    SKLib.UI:CreateFont(row, labelText, "GameFontNormal",
+        "TOPLEFT", row, "TOPLEFT", 12, -9, COLORS.text)
+
+    -- Create a standard WoW slider using OptionsSliderTemplate
+    local slider = CreateFrame("Slider", nil, row, "OptionsSliderTemplate")
+    slider:SetPoint("TOPLEFT", row, "TOPLEFT", 12, -24)
+    slider:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -30, 8)
+    slider:SetMinMaxValues(16, 360)
+    slider:SetValueStep(2)
+
+    -- Create our own low/high value texts since the slider may not have them automatically
+    local lowText = slider:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    lowText:SetPoint("BOTTOMLEFT", slider, "BOTTOMLEFT", 0, 2)
+    lowText:SetText("16")
+
+    local highText = slider:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    highText:SetPoint("BOTTOMRIGHT", slider, "BOTTOMRIGHT", 0, 2)
+    highText:SetText("360")
+
+    -- Font string to display the current value
+    local valueText = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    valueText:SetPoint("CENTER", slider, "CENTER", 0, 0)
+
+    -- Initial value
+    local initialValue = getFn()
+    slider:SetValue(initialValue)
+    valueText:SetText(string.format("%d px", initialValue))
+
+    -- Slider OnValueChanged script
+    slider:SetScript("OnValueChanged", function(self, value, ...)
+        setFn(value)
+        FMR:ApplyBarLayout()
+        FMR:UpdateBarVisuals()
+        valueText:SetText(string.format("%d px", value))
+    end)
+
+    return row,
+        function()
+            -- refresh function: update the displayed value
+            local v = getFn()
+            valueText:SetText(string.format("%d px", v))
+            return true
+        end
 end
 
 function FMR:InitSettings()
