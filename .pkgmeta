@@ -1,0 +1,11 @@
+package-as: ForeverManaRegenAlert
+
+required-dependencies:
+    - SKLib
+
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown
+
+ignore:
+    - overview.md

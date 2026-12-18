@@ -1,0 +1,17 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="core\Shared\Utilities.lua"/>
+    <Script file="core\Data\Constants.lua"/>
+
+    <Script file="core\Mana.lua"/>
+    <Script file="core\Regen.lua"/>
+    <Script file="core\StateMachine.lua"/>
+
+    <Script file="core\Features\Bar\UI.lua"/>
+    <Script file="core\Features\Settings\UI.lua"/>
+    <Script file="core\Features\Minimap\Button.lua"/>
+    <Script file="core\Features\Events.lua"/>
+
+    <Script file="core\Bootstrap\SavedVariables.lua"/>
+
+    <Script file="core\Bootstrap.lua"/>
+</Ui>
