@@ -57,6 +57,9 @@ function FMR:StartTestTimer()
     self:OnManaSpellCast(100)
     self.testActive = true
     self.testEndTime = GetTime() + TEST_PREVIEW_DURATION
+    if self.settingsFrame and self.UpdateTestButtonLabel then
+        self:UpdateTestButtonLabel()
+    end
     return true
 end
 
@@ -68,6 +71,9 @@ function FMR:StopTestTimer()
     self.testManaBaseline = nil
     self.testEndTime = nil
     self:SetStateFull()
+    if self.settingsFrame and self.UpdateTestButtonLabel then
+        self:UpdateTestButtonLabel()
+    end
     return true
 end
 
@@ -135,6 +141,7 @@ function FMR:SyncStateMachine()
         if cur and maxVal and maxVal > 0 then
             self.estimatedManaDeficit = math.max(0, maxVal - cur)
         end
+
         if self:IsManaFull(cur, maxVal) then
             self:SetStateFull()
             self.lastObservedMana = cur
