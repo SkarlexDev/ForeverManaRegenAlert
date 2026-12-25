@@ -1,5 +1,11 @@
 ﻿# Changelog: ForeverManaRegenAlert
 
+## [0.0.4]
+- Sklib theme editor integration
+
+## [0.0.3]
+- Timer hotfix
+
 ## [0.0.2]
 - Test 5s timer improvements:
   - Same button/slash/minimap-right-click now toggles: pressing again while the test is running stops it.
