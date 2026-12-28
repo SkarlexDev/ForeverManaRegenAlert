@@ -1,8 +1,8 @@
 ﻿## Category-enUS: Combat
-## Interface: 16001, 11509, 50504, 40402, 30404, 20506
+## Interface: 16001, 16002
 ## Title: Forever Mana Regen Alert
 ## Author: Skarlex
-## Version: 0.0.4
+## Version: 0.0.5
 ## Notes: Five-second rule mana regeneration tracker with a 2s inner tick bar and settings via /fmr.
 ## RequiredDeps: SKLib
 ## IconTexture: Interface\AddOns\ForeverManaRegenAlert\core\Media\Textures\Logo
